@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  ContentFlow design tokens.
+  Values are HSL triplets (no hsl() wrapper) so Tailwind's
+  hsl(var(--x)) color functions above can apply opacity modifiers.
+  Source hexes, for reference:
+    background   #FFFFFF
+    surface      #F8F8F8
+    border       #ECECEC
+    foreground   #111111
+    muted        #6B7280
+    accent       #000000
+    success      #16A34A
+    warning      #F59E0B
+    danger       #EF4444
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --surface: 0 0% 97%;
+    --card: 0 0% 100%;
+    --border: 0 0% 92.5%;
+    --foreground: 0 0% 6.7%;
+    --muted: 220 9% 46%;
+    --accent: 0 0% 0%;
+    --accent-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --danger: 0 84% 60%;
+
+    --sidebar: 0 0% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 16%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  /* Visible keyboard focus everywhere — never suppressed */
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply relative overflow-hidden bg-surface;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.6),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+    transform: translateX(-100%);
+  }
+}
